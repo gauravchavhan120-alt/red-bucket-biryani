@@ -1,0 +1,218 @@
+<!DOCTYPE html><html>
+<head><title>Red Bucket Biryani</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><style>
+
+body{
+font-family:Arial;
+margin:0;
+background:#f2f2f2;
+}
+
+header{
+background:#b30000;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+.form{
+text-align:center;
+margin:10px;
+}
+
+input{
+padding:10px;
+margin:5px;
+width:90%;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+.tabs{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+margin:10px;
+}
+
+.tabs button{
+padding:10px;
+margin:5px;
+background:#333;
+color:white;
+border:none;
+border-radius:6px;
+}
+
+.menu{
+display:none;
+flex-direction:column;
+align-items:center;
+}
+
+.menu.active{
+display:flex;
+}
+
+.food{
+background:white;
+width:250px;
+margin:8px;
+padding:10px;
+border-radius:8px;
+box-shadow:0 0 6px gray;
+text-align:center;
+}
+
+button{
+padding:6px 12px;
+border:none;
+border-radius:6px;
+margin:4px;
+color:white;
+font-weight:bold;
+}
+
+.add{background:orange}
+.remove{background:red}
+.order{background:green}
+
+#cart{
+background:white;
+margin:20px;
+padding:15px;
+border-radius:10px;
+box-shadow:0 0 10px gray;
+}
+
+</style><script>
+
+var cart={}
+
+var prices={
+
+"RBB Chicken Dum Biryani SOLO":180,
+"RBB Chicken Fry Biryani SOLO":180,
+"RBB Chicken 65 Biryani SOLO":240,
+"RBB SPL Chicken Biryani SOLO":200,
+"RBB Mutton Biryani SOLO":250,
+"RBB Prawns Biryani SOLO":250,
+"RBB Fish Biryani SOLO":200,
+"RBB Egg Biryani SOLO":180,
+"RBB Veg Biryani SOLO":170,
+
+"RBB Chicken Dum Biryani DUO":340,
+"RBB Chicken Fry Biryani DUO":340,
+"RBB Chicken 65 Biryani DUO":470,
+"RBB SPL Chicken Biryani DUO":380,
+"RBB Mutton Biryani DUO":480,
+"RBB Prawns Biryani DUO":480,
+"RBB Fish Biryani DUO":350,
+"RBB Egg Biryani DUO":320,
+"RBB Veg Biryani DUO":310,
+
+"RBB Chicken Dum Biryani PARTY":750,
+"RBB Chicken Fry Biryani PARTY":750,
+"RBB Chicken 65 Biryani PARTY":950,
+"RBB SPL Chicken Biryani PARTY":850,
+"RBB Mutton Biryani PARTY":1000,
+"RBB Prawns Biryani PARTY":1000,
+"RBB Fish Biryani PARTY":850,
+"RBB Egg Biryani PARTY":700,
+"RBB Veg Biryani PARTY":700,
+
+"RBB Chicken Biryani Celebration Pack":1670,
+"RBB Mutton Biryani Celebration Pack":2200,
+"RBB Veg Biryani Celebration Pack":1550,
+
+"RBB All Mix Party Pack":900,
+
+"RBB Chicken Dum Biryani Mighty":9000,
+"RBB Mutton Dum Biryani Mighty":13000
+
+}
+
+function showMenu(id){
+
+document.querySelectorAll(".menu").forEach(m=>{
+m.classList.remove("active")
+})
+
+document.getElementById(id).classList.add("active")
+
+}
+
+function add(item){
+if(!cart[item]) cart[item]=0
+cart[item]++
+updateCart()
+}
+
+function remove(item){
+if(cart[item]) cart[item]--
+if(cart[item]<=0) delete cart[item]
+updateCart()
+}
+
+function updateCart(){
+
+var box=document.getElementById("items")
+box.innerHTML=""
+
+var total=0
+
+for(var item in cart){
+
+var qty=cart[item]
+var cost=prices[item]*qty
+
+total+=cost
+
+box.innerHTML+=item+" x"+qty+" = ₹"+cost+"<br>"
+
+}
+
+document.getElementById("total").innerHTML="Total ₹"+total
+
+}
+
+function order(){
+
+var name=document.getElementById("name").value
+var phone=document.getElementById("phone").value
+
+var msg="New Order\n\n"
+
+msg+="Name: "+name+"\n"
+msg+="Phone: "+phone+"\n\n"
+
+var total=0
+
+for(var item in cart){
+
+var qty=cart[item]
+
+total+=prices[item]*qty
+
+msg+=item+" x"+qty+"\n"
+
+}
+
+msg+="\nTotal ₹"+total
+
+window.open("https://wa.me/917798011034?text="+encodeURIComponent(msg))
+
+}
+
+</script></head><body><header><h1>🍗 Red Bucket Biryani</h1>
+<p>Kinwat</p></header><div class="form"><input id="name" placeholder="Customer Name">
+<br>
+<input id="phone" placeholder="Phone Number"></div><div class="tabs"><button onclick="showMenu('solo')">SOLO</button>
+<button onclick="showMenu('duo')">DUO</button>
+<button onclick="showMenu('party')">PARTY</button>
+<button onclick="showMenu('pack')">PACK</button>
+
+</div><!-- SOLO --><div id="solo" class="menu active"><div class="food"><h4>RBB Chicken Dum Biryani SOLO</h4><p>₹180</p><button class="add" onclick="add('RBB Chicken Dum Biryani SOLO')">Add</button><button class="remove" onclick="remove('RBB Chicken Dum Biryani SOLO')">Remove</button></div><div class="food"><h4>RBB Chicken Fry Biryani SOLO</h4><p>₹180</p><button class="add" onclick="add('RBB Chicken Fry Biryani SOLO')">Add</button><button class="remove" onclick="remove('RBB Chicken Fry Biryani SOLO')">Remove</button></div><div class="food"><h4>RBB Chicken 65 Biryani SOLO</h4><p>₹240</p><button class="add" onclick="add('RBB Chicken 65 Biryani SOLO')">Add</button><button class="remove" onclick="remove('RBB Chicken 65 Biryani SOLO')">Remove</button></div><div class="food"><h4>RBB Mutton Biryani SOLO</h4><p>₹250</p><button class="add" onclick="add('RBB Mutton Biryani SOLO')">Add</button><button class="remove" onclick="remove('RBB Mutton Biryani SOLO')">Remove</button></div></div><!-- DUO --><div id="duo" class="menu"><div class="food"><h4>RBB Chicken Dum Biryani DUO</h4><p>₹340</p><button class="add" onclick="add('RBB Chicken Dum Biryani DUO')">Add</button><button class="remove" onclick="remove('RBB Chicken Dum Biryani DUO')">Remove</button></div><div class="food"><h4>RBB Chicken 65 Biryani DUO</h4><p>₹470</p><button class="add" onclick="add('RBB Chicken 65 Biryani DUO')">Add</button><button class="remove" onclick="remove('RBB Chicken 65 Biryani DUO')">Remove</button></div></div><!-- PARTY --><div id="party" class="menu"><div class="food"><h4>RBB Chicken Dum Biryani PARTY</h4><p>₹750</p><button class="add" onclick="add('RBB Chicken Dum Biryani PARTY')">Add</button><button class="remove" onclick="remove('RBB Chicken Dum Biryani PARTY')">Remove</button></div><div class="food"><h4>RBB Mutton Biryani PARTY</h4><p>₹1000</p><button class="add" onclick="add('RBB Mutton Biryani PARTY')">Add</button><button class="remove" onclick="remove('RBB Mutton Biryani PARTY')">Remove</button></div></div><!-- PACK --><div id="pack" class="menu"><div class="food"><h4>RBB Chicken Biryani Celebration Pack</h4><p>₹1670</p><button class="add" onclick="add('RBB Chicken Biryani Celebration Pack')">Add</button><button class="remove" onclick="remove('RBB Chicken Biryani Celebration Pack')">Remove</button></div><div class="food"><h4>RBB All Mix Party Pack</h4><p>₹900</p><button class="add" onclick="add('RBB All Mix Party Pack')">Add</button><button class="remove" onclick="remove('RBB All Mix Party Pack')">Remove</button></div><div class="food"><h4>RBB Chicken Dum Biryani Mighty</h4><p>₹9000</p><button class="add" onclick="add('RBB Chicken Dum Biryani Mighty')">Add</button><button class="remove" onclick="remove('RBB Chicken Dum Biryani Mighty')">Remove</button></div></div><div id="cart"><h3>🛒 Cart</h3><div id="items"></div><h3 id="total">Total ₹0</h3><button class="order" onclick="order()">Order WhatsApp</button>
+
+</div></body>
+  </html>
